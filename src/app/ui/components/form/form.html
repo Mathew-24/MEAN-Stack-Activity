@@ -1,0 +1,82 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3>{{ editingItem ? 'Edit Item' : 'Add New Item' }}</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="name" 
+                formControlName="name"
+                placeholder="Enter name">
+              <div class="text-danger small" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+                Name is required and must be at least 3 characters
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                formControlName="email"
+                placeholder="Enter email">
+              <div class="text-danger small" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+                Valid email is required
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="phone" 
+                formControlName="phone"
+                placeholder="Enter phone">
+              <div class="text-danger small" *ngIf="form.get('phone')?.invalid && form.get('phone')?.touched">
+                Phone is required
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="address" class="form-label">Address</label>
+              <textarea 
+                class="form-control" 
+                id="address" 
+                formControlName="address"
+                rows="3"
+                placeholder="Enter address"></textarea>
+              <div class="text-danger small" *ngIf="form.get('address')?.invalid && form.get('address')?.touched">
+                Address is required
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button 
+                type="submit" 
+                class="btn btn-success"
+                [disabled]="isSubmitting">
+                {{ isSubmitting ? 'Submitting...' : (editingItem ? 'Update' : 'Add') }}
+              </button>
+              <button 
+                type="button" 
+                class="btn btn-secondary"
+                (click)="resetForm()">
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+.bg-light {
+  background-color: #f8f9fa !important;
+}
+
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+h1 {
+  color: #333;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
